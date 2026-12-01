@@ -1,0 +1,38 @@
+package com.itera.pam.p1.latihan
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Button
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.dp
+
+@Composable
+fun Handson2Screen() {
+    // Menyimpan state counter agar nilainya bertahan saat recomposition
+    var count by remember { mutableStateOf(0) }
+
+    Column(modifier = Modifier.padding(16.dp)) {
+        Text("Hands-on 2: Counter")
+
+        // Menampilkan nilai count terbaru (otomatis diperbarui saat state berubah)
+        Text("Nilai: $count")
+
+        Row {
+            // Tombol untuk menambah nilai count sebesar 1
+            Button(onClick = { count++ }) {
+                Text("+")
+            }
+            // Tombol untuk mengurangi nilai count sebesar 1
+            Button(onClick = { count-- }) {
+                Text("-")
+            }
+        }
+    }
+}

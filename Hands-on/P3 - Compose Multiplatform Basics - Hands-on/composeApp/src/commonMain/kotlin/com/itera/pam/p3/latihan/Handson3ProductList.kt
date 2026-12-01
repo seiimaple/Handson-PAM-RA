@@ -1,0 +1,62 @@
+package com.itera.pam.p3.latihan
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.material3.Card
+import androidx.compose.material3.Text
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.unit.dp
+
+data class Produk(val nama: String, val harga: String, val warna: Color)
+
+val daftarProdukContoh = listOf(
+    Produk("Produk 1", "Rp 100.000", Color(0xFF009688)),
+    Produk("Produk 2", "Rp 250.000", Color(0xFF9C27B0)),
+    Produk("Produk 3", "Rp 75.000", Color(0xFF4CAF50)),
+)
+
+@Composable
+fun ProdukItem(produk: Produk) {
+    // Membungkus setiap item produk dalam Card selebar layar dengan jarak luar 8dp
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(8.dp)
+    ) {
+        // Menyusun kotak gambar dan detail teks produk secara horizontal
+        Row(modifier = Modifier.padding(8.dp)) {
+            // Kotak warna berukuran 80x80dp sebagai placeholder gambar produk
+            Box(
+                modifier = Modifier
+                    .size(80.dp)
+                    .background(produk.warna)
+            )
+
+            // Menyusun nama dan harga produk secara vertikal dengan jarak 12dp dari kotak
+            Column(modifier = Modifier.padding(start = 12.dp)) {
+                Text(produk.nama)
+                Text(
+                    text = produk.harga,
+                    color = Color.Gray
+                )
+            }
+        }
+    }
+}
+
+@Composable
+fun Handson3Screen() {
+    // Menampilkan setiap item dari daftarProdukContoh secara vertikal
+    Column {
+        daftarProdukContoh.forEach { produk ->
+            ProdukItem(produk)
+        }
+    }
+}
